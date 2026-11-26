@@ -1,0 +1,16 @@
+# Данные фида и окружение в репозиторий не входят
+*.gz.xml
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Сгенерированные артефакты: пересобираются командами из README
+*.parquet
+search/data/index/
+
+# Исходные материалы задания
+*.pdf
+*.xlsx
+Untitled.ipynb

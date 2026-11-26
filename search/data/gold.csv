@@ -1,0 +1,182 @@
+query,type,targets,related,max_price,split,source,base
+astra linux,реальный,v/^Группа Астра/ & n/Astra Linux/,v/^Группа Астра/,,test,реальный,
+Microsoft Office для дома и бизнеса,реальный,n/Microsoft Office для дома и бизнеса/,n/Microsoft Office для дома/ & v/Microsoft/ | n/Microsoft 365 для дома/,,test,реальный,
+kaspersky small office security,реальный,n/Kaspersky Small Office Security/,,,test,реальный,
+крипто про csp 5.0,реальный,n/КриптоПро CSP.*5\.0/,n/КриптоПро CSP/,,test,реальный,
+anydesk,реальный,v/^AnyDesk$/,,,test,реальный,
+кибер бэкап,реальный,n/Кибер\s?Бэкап/,c1033,,test,реальный,
+сканер-вс,реальный,n/СКАНЕР-ВС/i,,,test,реальный,
+мтс,реальный,v/^МТС Линк/ & n/Webinar/,v/^МТС Линк/,,test,реальный,
+max patrol,реальный,n/MaxPatrol Endpoint Protection Platform/,n/MaxPatrol/,,test,реальный,
+365,реальный,n/Microsoft 365 для семьи/,n/Microsoft 365/ & v/Microsoft/,,test,реальный,
+kaspersky endpoint security,точный,n/Kaspersky Endpoint Security/,,,dev,llm,
+dr web security space,точный,n/Dr\.?\s?Web Security Space/i,n/Dr\.?\s?Web .*Security Suite/i,,test,llm,
+adobe acrobat pro,точный,n/Acrobat Pro/,n/Acrobat Standard/,,dev,llm,
+coreldraw graphics suite,точный,n/CorelDRAW Graphics Suite/,n/CorelDRAW Essentials/,,test,llm,
+nanocad 26,точный,n/nanoCAD 26/,n/nanoCAD/,,dev,llm,
+компас 3d,точный,v/^АСКОН/ & n/КОМПАС-3D/i,v/^АСКОН/,,test,llm,
+гранд-смета,точный,n/Гранд-Смета/i,,,dev,llm,
+secret net studio,точный,n/Secret Net Studio/i,,,test,llm,
+континент 4,точный,"n/Континент, Версия 4/",v/^Код безопасности/ & n/Континент/,,dev,llm,
+ред ос,точный,n/РЕД ОС/,v/^РЕД СОФТ/,,test,llm,
+windows 11 pro,точный,n/Windows 11 Pro/,,,dev,llm,
+windows server 2019,точный,v/^Программы и лицензии Microsoft/ & n/Windows Server.*2019/,v/^Программы и лицензии Microsoft/ & n/Windows Server/,,test,llm,
+visual studio professional,точный,n/Visual Studio Professional/,n/Visual Studio Enterprise/,,dev,llm,
+adobe illustrator,точный,n/Illustrator/,,,test,llm,
+premiere pro,точный,n/Premiere Pro/,n/Premiere Elements/,,dev,llm,
+camtasia,точный,n/Camtasia/,,,test,llm,
+snagit,точный,n/Snag[Ii]t/,,,dev,llm,
+archicad,точный,n/Archicad/,,,test,llm,
+mathcad,точный,n/Mathcad/i,,,dev,llm,
+docsvision,точный,n/DocsVision/i,,,test,llm,
+directum,точный,n/Directum/i,,,dev,llm,
+битрикс24,точный,n/Битрикс24/,v/^1С-Битрикс/,,test,llm,
+postgres pro,точный,n/Postgres\s?Pro/i,n/PostgreSQL/i,,dev,llm,
+vmware vsphere,точный,v/^VMware/ & n/vSphere/,v/^VMware/,,test,llm,
+autocad,точный,v/^Autodesk/ & n/AutoCAD/,n/AutoCAD/i,,dev,llm,
+finereader 15,точный,n/FineReader 15/,n/FineReader/,,test,llm,
+mdaemon,точный,n/MDaemon/,,,dev,llm,
+ноутбук lenovo,точный,c70824 & v/^LENOVO/,,,test,llm,
+ноутбук asus,точный,c70824 & v/^ASUS/,,,dev,llm,
+монитор samsung,точный,c80843 & v/^Samsung/,,,test,llm,
+монитор 27,точный,c80843 & n/27(?:\.0)?-inch/,,,dev,llm,
+процессор intel core i7,точный,c74232 & n/Intel Core i7/,,,test,llm,
+процессор amd ryzen,точный,c74232 & n/Ryzen/,,,dev,llm,
+видеокарта nvidia,точный,c77963 & v/^NVIDIA/,,,test,llm,
+оперативная память kingston,точный,c76963 & v/^Kingston/,,,dev,llm,
+ssd samsung,точный,c79574 & v/^Samsung/,,,test,llm,
+ибп apc,точный,c82080 & v/^APC/,c82014 & v/^APC/ | c131130 & v/^APC/ | c83736 & v/^APC/,,dev,llm,
+ибп 1500va,точный,c82080 & n/1500\s?VA/i,,,test,llm,
+коммутатор d-link,точный,c85741 & v/^D-LINK/,,,dev,llm,
+роутер mikrotik,точный,c85353 & v/^MikroTik/ | c86192 & v/^MikroTik/,,,test,llm,
+ip-телефон yealink,точный,c84772 & v/^Yealink/,,,dev,llm,
+веб-камера logitech,точный,c89623 & v/^Logitech/,,,test,llm,
+принтер hp laserjet,точный,c93995 & n/LaserJet/,,,dev,llm,
+принтер kyocera,точный,c93995 & v/^Kyocera/,,,test,llm,
+флешка 64gb,точный,c90395 & n/64\s?GB/i,,,dev,llm,
+операционная система,общий,c2052,,,dev,llm,
+российская операционная система,общий,c222320,,,test,llm,
+офисный пакет,общий,c1145 | c222323,,,dev,llm,
+графический редактор,общий,c241,,,test,llm,
+редактор pdf,общий,c8 & n/PDF/ | c719 & n/PDF/,,,dev,llm,
+архиватор,общий,c717,,,test,llm,
+резервное копирование,общий,c1033,,,dev,llm,
+восстановление данных,общий,c5922,,,test,llm,
+видеоредактор,общий,c495,,,dev,llm,
+аудиоредактор,общий,c527,,,test,llm,
+распознавание текста,общий,c6,,,dev,llm,
+геоинформационные системы,общий,c5674,,,test,llm,
+субд,общий,c710 | c402838,,,dev,llm,
+crm,общий,c3101,,,test,llm,
+электронный документооборот,общий,c8983,,,dev,llm,
+межсетевой экран,общий,c233731 | n/межсетев\w* экран/i,,,test,llm,
+виртуализация,общий,c2500 | c222321,,,dev,llm,
+удаленный доступ,общий,c327028,,,test,llm,
+антивирус,общий,c650 | c3775 | c629,,,dev,llm,
+антивирус для дома,общий,c3775,,,test,llm,
+антивирус для офиса,общий,c652 & n/Small Office|Small Business/i,c650,,dev,llm,
+почтовый клиент,общий,c1267,,,test,llm,
+почтовый сервер,общий,n/(?:Mail|Messaging) Server/i | v/^MDaemon/,,,dev,llm,
+сервер,общий,c86562,,,test,llm,
+сетевое хранилище,общий,c98190,,,dev,llm,
+монитор,общий,c80843,,,test,llm,
+клавиатура,общий,c82833 & n/клавиатура/i,,,dev,llm,
+мышь,общий,c82833 & n/мышь/i,,,test,llm,
+материнская плата,общий,c75936,,,dev,llm,
+видеокарта,общий,c77963,,,test,llm,
+блок питания,общий,c74887,,,dev,llm,
+оперативная память,общий,c76963,,,test,llm,
+жесткий диск,общий,c78997,,,dev,llm,
+источник бесперебойного питания,общий,c82080,,,test,llm,
+сетевой фильтр,общий,c82661,,,dev,llm,
+наушники,общий,c88831,,,test,llm,
+веб-камера,общий,c89623,,,dev,llm,
+док-станция,общий,c84382,,,test,llm,
+флешка,общий,c90395,,,dev,llm,
+карта памяти,общий,c90813,,,test,llm,
+принтер,общий,c93995 & !n/МФУ/,c93995 & n/МФУ/,,dev,llm,
+мфу,общий,c93995 & n/МФУ/i,,,test,llm,
+шредер,общий,c97732,,,dev,llm,
+ламинатор,общий,c97635,,,test,llm,
+ip-камера,общий,c98673,,,dev,llm,
+коммутатор,общий,c85741,,,test,llm,
+роутер,общий,c85353 | c86192,,,dev,llm,
+точка доступа,общий,c86348,,,test,llm,
+ip-телефон,общий,c84772,,,dev,llm,
+сканер штрих-кода,общий,c91872,,,test,llm,
+терминал сбора данных,общий,c91840,,,dev,llm,
+дрель,общий,c269373,,,test,llm,
+шуруповерт,общий,c269802,,,dev,llm,
+компьютерное кресло,общий,c137214 & n/кресло/i,,,test,llm,
+телевизор,общий,c92427,,,dev,llm,
+kaspersky,бренд,v/Касперского/,,,dev,llm,
+adobe photoshop,бренд,n/Photoshop (?:CC|Pro)/,n/Photoshop Elements/,,test,llm,
+microsoft office,бренд,v/^Программы и лицензии Microsoft/ & n/Office/,c1145,,dev,llm,
+microsoft windows,бренд,v/^Программы и лицензии Microsoft/ & n/Windows/,,,test,llm,
+антивирус касперского,бренд,v/Касперского/ & c3775,v/Касперского/,,dev,llm,
+антивирус dr web,бренд,v/Доктор Веб/ & c3775 | v/Доктор Веб/ & n/Security Space/,v/Доктор Веб/,,test,llm,
+ноутбук hp,бренд,c70824 & v/^HP/,,,dev,llm,
+corel,бренд,v/^Corel/,,,test,llm,
+zoho,бренд,v/^Zoho/,,,dev,llm,
+positive technologies,бренд,v/^Positive Technologies/,,,test,llm,
+1с,бренд,v/^1С-Битрикс/,,,dev,llm,
+антивирь,жаргон,c650 | c3775 | c629,,,dev,llm,
+винда,жаргон,c2050,,,test,llm,
+офис,жаргон,c1145 | c222323,,,dev,llm,
+видюха,жаргон,c77963,,,test,llm,
+эксель,жаргон,v/^Программы и лицензии Microsoft/ & n/Excel/,c26650,,dev,llm,
+ворд,жаргон,v/^Программы и лицензии Microsoft/ & n/\bWord\b/,,,test,llm,
+питон,жаргон,n/Python/,,,dev,llm,
+материнка,жаргон,c75936,,,test,llm,
+оперативка,жаргон,c76963,,,dev,llm,
+винчестер,жаргон,c78997,,,test,llm,
+вебка,жаргон,c89623,,,dev,llm,
+kasprskey,опечатка,v/Касперского/,,,dev,llm,kaspersky
+anitvirus,опечатка,c650 | c3775 | c629,,,test,llm,антивирус
+windwos 11 pro,опечатка,n/Windows 11 Pro/,,,dev,llm,windows 11 pro
+adobe photosop,опечатка,n/Photoshop (?:CC|Pro)/,n/Photoshop Elements/,,test,llm,adobe photoshop
+archicadd,опечатка,n/Archicad/,,,dev,llm,archicad
+camtasa,опечатка,n/Camtasia/,,,test,llm,camtasia
+nanocadd,опечатка,n/nanoCAD 26/,n/nanoCAD/,,dev,llm,nanocad 26
+secretnet,опечатка,n/Secret Net Studio/i,,,test,llm,secret net studio
+corel draw,опечатка,n/CorelDRAW Graphics Suite/,n/CorelDRAW Essentials/,,dev,llm,coreldraw graphics suite
+антвирус,опечатка,c650 | c3775 | c629,,,test,llm,антивирус
+антивирус касперсково,опечатка,v/Касперского/ & c3775,v/Касперского/,,dev,llm,антивирус касперского
+операционная систма,опечатка,c2052,,,test,llm,операционная система
+резервное копированиее,опечатка,c1033,,,dev,llm,резервное копирование
+материнская плта,опечатка,c75936,,,test,llm,материнская плата
+источник бесперебойного питаня,опечатка,c82080,,,dev,llm,источник бесперебойного питания
+комутатор,опечатка,c85741,,,test,llm,коммутатор
+клавитура,опечатка,c82833 & n/клавиатура/i,,,dev,llm,клавиатура
+ноутбук lenovoo,опечатка,c70824 & v/^LENOVO/,,,test,llm,ноутбук lenovo
+лфызукылн,раскладка,v/Касперского/,,,dev,llm,kaspersky
+фтнвуыл,раскладка,v/^AnyDesk$/,,,test,llm,anydesk
+фксршсфв,раскладка,n/Archicad/,,,dev,llm,archicad
+сфьефышф,раскладка,n/Camtasia/,,,test,llm,camtasia
+",bnhbrc24",раскладка,n/Битрикс24/,v/^1С-Битрикс/,,dev,llm,битрикс24
+vjybnjh,раскладка,c80843,,,test,llm,монитор
+htpthdyjt rjgbhjdfybt,раскладка,c1033,,,dev,llm,резервное копирование
+vfnthbycrfz gkfnf,раскладка,c75936,,,test,llm,материнская плата
+"dt,-rfvthf",раскладка,c89623,,,dev,llm,веб-камера
+yfeiybrb,раскладка,c88831,,,test,llm,наушники
+линукс,транслит,c5184 | v/^Linux Center/,,,dev,llm,
+астра линукс,транслит,v/^Группа Астра/ & n/Astra Linux/,v/^Группа Астра/,,test,llm,astra linux
+касперски,транслит,v/Касперского/,,,dev,llm,kaspersky
+виндовс 11 про,транслит,n/Windows 11 Pro/,,,test,llm,windows 11 pro
+майкрософт офис,транслит,v/^Программы и лицензии Microsoft/ & n/Office/,c1145,,dev,llm,microsoft office
+адоб фотошоп,транслит,n/Photoshop (?:CC|Pro)/,n/Photoshop Elements/,,test,llm,adobe photoshop
+корел драв,транслит,n/CorelDRAW Graphics Suite/,n/CorelDRAW Essentials/,,dev,llm,coreldraw graphics suite
+мдаемон,транслит,n/MDaemon/,,,test,llm,mdaemon
+постгрес,транслит,n/Postgres\s?Pro/i,n/PostgreSQL/i,,dev,llm,postgres pro
+ноутбук до 80000,цена,c70824,,80000,dev,llm,
+монитор до 15000,цена,c80843,,15000,test,llm,
+мышь до 1000,цена,c82833 & n/мышь/i,,1000,dev,llm,
+клавиатура до 2000,цена,c82833 & n/клавиатура/i,,2000,test,llm,
+наушники до 5000,цена,c88831,,5000,dev,llm,
+ибп до 10000,цена,c82080,,10000,test,llm,
+флешка до 1000,цена,c90395,,1000,dev,llm,
+роутер до 5000,цена,c85353 | c86192,,5000,test,llm,
+вебкамера до 5000,цена,c89623,,5000,dev,llm,
+кресло до 10000,цена,c137214 & n/кресло/i,,10000,test,llm,
+windows 11 pro цена,цена,n/Windows 11 Pro/,,,dev,llm,windows 11 pro
+купить антивирус для офиса недорого,цена,c652 & n/Small Office|Small Business/i,c650,,test,llm,антивирус для офиса

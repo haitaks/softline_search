@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный поиск — store.softline.ru</title>
+<style>
+  :root { --ink:#16202c; --muted:#5b6b7c; --line:#dde5ee; --accent:#0a66c2; --bg:#f6f8fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:28px 20px 8px; max-width:960px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  form { display:flex; gap:8px; }
+  input[type=search] { flex:1; padding:12px 14px; font-size:16px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  button { padding:12px 18px; font-size:16px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  main { max-width:960px; margin:0 auto; padding:0 20px 60px; }
+  .note { margin:14px 0; color:var(--muted); font-size:14px; }
+  .note a { color:var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 18px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:14px; cursor:pointer; }
+  .chip small { color:var(--muted); }
+  article { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  article h3 { margin:0 0 4px; font-size:16px; font-weight:600; }
+  article h3 a { color:var(--ink); text-decoration:none; }
+  article h3 a:hover { color:var(--accent); }
+  .meta { color:var(--muted); font-size:13px; }
+  .price { font-weight:600; color:var(--ink); }
+  .badge { display:inline-block; font-size:12px; color:#7a4b00; background:#fff4d6; border-radius:6px; padding:1px 6px; margin-left:6px; }
+  .score { float:right; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:26px 0 10px; }
+  .empty { color:var(--muted); padding:24px 0; }
+  .error { color:#b3261e; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Умный поиск по каталогу</h1>
+  <div class="sub">BM25F: леммы, синонимы, опечатки, раскладка, транслит и свёртка вариантов товара</div>
+  <form id="form">
+    <input id="q" type="search" name="q" placeholder="Например: крипто про csp 5.0, kasprskey, лфызукылн" autofocus>
+    <button id="go" type="submit">Найти</button>
+  </form>
+</header>
+<main>
+  <div id="note" class="note"></div>
+  <div id="chips" class="chips"></div>
+  <div id="results"></div>
+  <h2 id="related-title" hidden>С этим часто покупают</h2>
+  <div id="related"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (value) => value ? new Intl.NumberFormat("ru-RU").format(value) + " ₽" : "цена по запросу";
+
+function renderHits(hits) {
+  if (!hits.length) return '<div class="empty">Ничего не найдено. Попробуйте другой запрос.</div>';
+  return hits.map((hit, index) => `
+    <article>
+      <span class="score">#${hit.rank ?? index + 1} · ${(hit.score ?? 0).toFixed(2)}</span>
+      <h3><a href="${hit.url || '#'}" target="_blank" rel="noopener">${escapeHtml(hit.name)}</a>
+        ${hit.available ? "" : '<span class="badge">под заказ</span>'}</h3>
+      <div class="meta">${escapeHtml(hit.vendor || "")} · ${escapeHtml(hit.category_path || "")}</div>
+      <div class="price">${money(hit.price)}${hit.group_size > 1 ? ` · ${hit.group_size} вариантов` : ""}</div>
+    </article>`).join("");
+}
+
+function escapeHtml(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+async function run(query) {
+  if (!query.trim()) return;
+  $("go").disabled = true;
+  $("note").textContent = "Ищу…";
+  $("chips").innerHTML = ""; $("related").innerHTML = "";
+  $("related-title").hidden = true;
+  try {
+    const response = await fetch(`/api/search?q=${encodeURIComponent(query)}&k=10`);
+    if (!response.ok) throw new Error(`сервер ответил ${response.status}`);
+    const data = await response.json();
+    const parts = [`${data.matched} товаров подошло`, `${data.took_ms} мс`];
+    if (data.category) parts.push(`категория: ${escapeHtml(data.category.path)}`);
+    let note = parts.join(" · ");
+    if (data.suggested_query) note += ` — возможно, вы имели в виду <a href="#" data-q="${escapeHtml(data.suggested_query)}">${escapeHtml(data.suggested_query)}</a>`;
+    $("note").innerHTML = note;
+    $("results").innerHTML = renderHits(data.hits);
+
+    const suggest = await fetch(`/api/suggest?q=${encodeURIComponent(query)}&k=5`).then((r) => r.ok ? r.json() : null);
+    if (suggest && suggest.categories.length) {
+      const current = data.category ? data.category.id : null;
+      $("chips").innerHTML = suggest.categories.filter((chip) => chip.id !== current).map((chip) =>
+        `<span class="chip" data-q="${escapeHtml(chip.name)}">${escapeHtml(chip.name)} <small>${chip.count}</small></span>`).join("");
+    }
+    if (suggest && suggest.related.length) {
+      $("related-title").hidden = false;
+      $("related").innerHTML = renderHits(suggest.related);
+    }
+  } catch (error) {
+    $("note").innerHTML = `<span class="error">Ошибка: ${escapeHtml(error.message)}</span>`;
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const query = $("q").value;
+  history.replaceState(null, "", `?q=${encodeURIComponent(query)}`);
+  run(query);
+});
+document.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-q]");
+  if (target) {
+    event.preventDefault();
+    $("q").value = target.dataset.q;
+    history.replaceState(null, "", `?q=${encodeURIComponent(target.dataset.q)}`);
+    run(target.dataset.q);
+  }
+});
+const initial = new URLSearchParams(location.search).get("q");
+if (initial) { $("q").value = initial; run(initial); }
+</script>
+</body>
+</html>

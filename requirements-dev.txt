@@ -1,0 +1,4 @@
+# Для разработки и проверки формул
+-r requirements.txt
+rank-bm25==0.2.2      # сверка BM25 с независимой реализацией в тестах
+jupyterlab>=4.0       # запуск notebooks/01_experiments.ipynb
